@@ -12,14 +12,14 @@ type AIConversationStarterProps = {
 };
 
 export function AIConversationStarter({ question }: AIConversationStarterProps) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const [isPending, startTransition] = useTransition();
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleClick = () => {
     startTransition(async () => {
-      const result = await getConversationStarter(question);
+      const result = await getConversationStarter(question, language);
       if (result.error) {
         setError(result.error);
         setSuggestion(null);
