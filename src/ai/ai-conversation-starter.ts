@@ -30,16 +30,15 @@ const prompt = ai.definePrompt({
   name: 'suggestFollowUpPrompt',
   input: {schema: SuggestFollowUpInputSchema},
   output: {schema: SuggestFollowUpOutputSchema},
-  prompt: `You are an AI assistant designed to help couples deepen their understanding of each other.
+  prompt: `أنت مساعد ذكي مصمم لمساعدة الأزواج على تعميق فهمهم لبعضهم البعض.
 
-  Based on the question and the couple's answers, suggest three follow-up questions or topics that could help them continue the conversation and explore the topic further. Focus on open-ended questions that encourage reflection and sharing.
+استنادًا إلى السؤال وإجابات الزوجين، اقترح ثلاثة أسئلة أو مواضيع متابعة يمكن أن تساعدهم في مواصلة المحادثة واستكشاف الموضوع بشكل أعمق. ركز على الأسئلة المفتوحة التي تشجع على التفكير والمشاركة.
 
-  Question: {{{question}}}
-  Partner 1's Answer: {{{partner1Answer}}}
-  Partner 2's Answer: {{{partner2Answer}}}
+السؤال: {{{question}}}
+إجابة الشريك الأول: {{{partner1Answer}}}
+إجابة الشريك الثاني: {{{partner2Answer}}}
 
-  Follow-up Suggestions:
-  `,
+اقتراحات المتابعة:`,
 });
 
 const suggestFollowUpFlow = ai.defineFlow(

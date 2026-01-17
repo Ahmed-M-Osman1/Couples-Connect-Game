@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer } from 'react';
+import { useReducer, useEffect } from 'react';
 import { StartScreen } from './start-screen';
 import { QuestionCard } from './question-card';
 import { EndScreen } from './end-screen';
@@ -96,6 +96,18 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 export function CouplesConnectGame() {
   const [state, dispatch] = useReducer(gameReducer, createInitialState());
   const { language } = useI18n();
+
+  useEffect(() => {
+    const classesToRemove = Array.from(document.body.classList).filter(c => c.startsWith('level-'));
+    document.body.classList.remove(...classesToRemove);
+
+    let themeClass = 'level-1';
+    if (state.status === 'playing') {
+      themeClass = `level-${state.level}`;
+    }
+    
+    document.body.classList.add(themeClass);
+  }, [state.level, state.status]);
 
   const currentQuestion = state.status === 'playing' ? state.shuffledQuestions[state.level - 1]?.[state.questionIndex] : null;
 
