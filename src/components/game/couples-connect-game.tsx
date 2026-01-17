@@ -5,6 +5,7 @@ import { StartScreen } from './start-screen';
 import { QuestionCard } from './question-card';
 import { EndScreen } from './end-screen';
 import { questions, type Question } from '@/lib/questions';
+import { useI18n } from '@/context/i18n-context';
 
 // Helper to shuffle an array
 const shuffle = <T,>(array: T[]): T[] => {
@@ -49,7 +50,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
     case 'START_GAME': {
       const allLevels = [1, 2, 3, 4];
       const shuffledQuestions = allLevels.map(level => 
-        shuffle(questions.filter(q => q.level === level))
+        shuffle(questions.filter(q => q.level === level)).slice(0, 10)
       );
       return {
         ...createInitialState(),
@@ -94,6 +95,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
 export function CouplesConnectGame() {
   const [state, dispatch] = useReducer(gameReducer, createInitialState());
+  const { language } = useI18n();
 
   const currentQuestion = state.status === 'playing' ? state.shuffledQuestions[state.level - 1]?.[state.questionIndex] : null;
 
@@ -113,7 +115,7 @@ export function CouplesConnectGame() {
             level={state.level}
             questionNumber={state.questionIndex + 1}
             totalQuestions={state.shuffledQuestions[state.level - 1].length}
-            questionText={currentQuestion.text}
+            questionText={currentQuestion.text[language]}
             partners={state.partners}
             partnerAnswers={state.partnerAnswers}
             onSelectAnswer={(partner) => dispatch({ type: 'SELECT_ANSWER', payload: { partner } })}

@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { cn } from '@/lib/utils';
 import { Heart, CheckCircle2 } from 'lucide-react';
 import { AIConversationStarter } from './ai-conversation-starter';
+import { useI18n } from '@/context/i18n-context';
 
 type QuestionCardProps = {
   level: number;
@@ -27,6 +28,7 @@ export function QuestionCard({
   onSelectAnswer,
   onNextQuestion,
 }: QuestionCardProps) {
+  const { t } = useI18n();
   const bothAnswered = partnerAnswers.one && partnerAnswers.two;
 
   return (
@@ -34,14 +36,14 @@ export function QuestionCard({
       <Card className="w-full border-primary/20 bg-card/80 backdrop-blur-sm shadow-xl shadow-primary/10">
         <CardHeader>
           <CardDescription className="text-center text-accent font-semibold">
-            Level {level} – Question {questionNumber} of {totalQuestions}
+            {t('level')} {level} – {t('questionOf')} {questionNumber} {t('of')} {totalQuestions}
           </CardDescription>
           <CardTitle className="font-headline text-center !text-2xl pt-4 leading-relaxed">
             {questionText}
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-4 pt-4">
-          <p className="text-sm text-muted-foreground">Tap your name when you've answered.</p>
+          <p className="text-sm text-muted-foreground">{t('tapWhenAnswered')}</p>
           <div className="grid grid-cols-2 gap-4 w-full">
             <Button
               variant={partnerAnswers.one ? 'default' : 'outline'}
@@ -69,7 +71,7 @@ export function QuestionCard({
         </CardContent>
         <CardFooter>
           <Button onClick={onNextQuestion} disabled={!bothAnswered} className="w-full" size="lg">
-            Next Question
+            {t('nextQuestion')}
           </Button>
         </CardFooter>
       </Card>

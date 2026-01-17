@@ -1,54 +1,65 @@
 export type Question = {
   level: number;
-  text: string;
+  text: {
+    en: string;
+    ar: string;
+  };
 };
 
 export const questions: Question[] = [
-  // Level 1: Personal
-  { level: 1, text: "What's a small, simple thing that always makes you smile?" },
-  { level: 1, text: "If you could have any superpower for a day, what would it be and why?" },
-  { level: 1, text: "What's your go-to comfort food?" },
-  { level: 1, text: "Describe your perfect, relaxing day." },
-  { level: 1, text: "What's a hobby you've always wanted to try but haven't yet?" },
-  { level: 1, text: "What is your favorite memory from your childhood?" },
-  { level: 1, text: "Which movie or book character do you relate to the most?" },
-  { level: 1, text: "What's a song that can instantly lift your mood?" },
-  { level: 1, text: "Are you a morning person or a night owl? What's your ideal routine?" },
-  { level: 1, text: "What's one of your pet peeves?" },
+  // Level 1: Foundations & Memories
+  { level: 1, text: { en: "Describe a moment when you felt most connected to me. What were we doing?", ar: "صف لحظة شعرت فيها بأقوى ارتباط بي. ماذا كنا نفعل؟" } },
+  { level: 1, text: { en: "What's a cherished memory from your childhood that has shaped who you are today?", ar: "ما هي ذكرى عزيزة من طفولتك شكلت شخصيتك اليوم؟" } },
+  { level: 1, text: { en: "If you could capture the essence of 'us' in a single image or sound, what would it be?", ar: "لو أمكنك التقاط جوهر 'نحن' في صورة أو صوت واحد، ماذا سيكون؟" } },
+  { level: 1, text: { en: "What is a small, everyday gesture of mine that makes you feel loved?", ar: "ما هي لفتة صغيرة ويومية أقوم بها تجعلك تشعر بالحب؟" } },
+  { level: 1, text: { en: "What song reminds you of our relationship and why?", ar: "ما هي الأغنية التي تذكرك بعلاقتنا ولماذا؟" } },
+  { level: 1, text: { en: "What was your first impression of me, and how has it changed?", ar: "ما كان انطباعك الأول عني، وكيف تغير؟" } },
+  { level: 1, text: { en: "Share a story where you felt incredibly proud to be with me.", ar: "شارك قصة شعرت فيها بالفخر الشديد لكونك معي." } },
+  { level: 1, text: { en: "What's a simple pleasure we share that you wouldn't trade for anything?", ar: "ما هي متعة بسيطة نشترك فيها ولا تستبدلها بأي شيء؟" } },
+  { level: 1, text: { en: "How do you define 'home', and how have I become a part of it?", ar: "كيف تعرف 'المنزل'، وكيف أصبحت جزءًا منه؟" } },
+  { level: 1, text: { en: "What's a funny quirk of mine that you secretly adore?", ar: "ما هي عادة غريبة ومضحكة لي تعشقها سراً؟" } },
+  { level: 1, text: { en: "If we could go back to one day in our relationship and relive it, which day would it be and why?", ar: "لو أمكننا العودة إلى يوم واحد في علاقتنا ونعيشه مرة أخرى، أي يوم سيكون ولماذا؟" } },
+  { level: 1, text: { en: "What's something you admire about my friendships with others?", ar: "ما هو الشيء الذي تعجب به في صداقاتي مع الآخرين؟" } },
 
-  // Level 2: Emotional
-  { level: 2, text: "When do you feel most loved and appreciated by me?" },
-  { level: 2, text: "What's something I do that makes you feel safe and secure?" },
-  { level: 2, text: "Can you describe a time you felt truly proud of yourself?" },
-  { level: 2, text: "What does 'love' mean to you, in your own words?" },
-  { level: 2, text: "How do you prefer to be comforted when you're feeling down?" },
-  { level: 2, text: "What's a fear you have that you don't often talk about?" },
-  { level: 2, text: "In what ways do you think we balance each other out emotionally?" },
-  { level: 2, text: "What's one thing you need more of in our relationship?" },
-  { level: 2, text: "How do you express love? (e.g., words, actions, gifts)" },
-  { level: 2, text: "What's a moment with me that you'll never forget?" },
+  // Level 2: Emotions & Vulnerabilities
+  { level: 2, text: { en: "When do you feel most emotionally safe to be your complete self with me?", ar: "متى تشعر بالأمان العاطفي لتكون على طبيعتك تمامًا معي؟" } },
+  { level: 2, text: { en: "What's a fear you have about the future that I can help you with?", ar: "ما هو الخوف الذي لديك بشأن المستقبل والذي يمكنني مساعدتك فيه؟" } },
+  { level: 2, text: { en: "Describe a time I misunderstood your feelings. How could we have communicated better?", ar: "صف مرة أسأت فيها فهم مشاعرك. كيف كان بإمكاننا التواصل بشكل أفضل؟" } },
+  { level: 2, text: { en: "What does 'support' look like to you when you are feeling stressed or overwhelmed?", ar: "كيف يبدو 'الدعم' لك عندما تشعر بالتوتر أو الإرهاق؟" } },
+  { level: 2, text: { en: "What is a part of yourself that you are still learning to love?", ar: "ما هو الجزء من نفسك الذي لا تزال تتعلم أن تحبه؟" } },
+  { level: 2, text: { en: "In what ways do you feel we are emotionally different, and how does that strengthen us?", ar: "بأي طرق تشعر أننا مختلفون عاطفيًا، وكيف يقوينا ذلك؟" } },
+  { level: 2, text: { en: "What's something you need from me but might be hesitant to ask for?", ar: "ما هو الشيء الذي تحتاجه مني ولكنك قد تتردد في طلبه؟" } },
+  { level: 2, text: { en: "How has our relationship changed your perspective on love?", ar: "كيف غيرت علاقتنا وجهة نظرك عن الحب؟" } },
+  { level: 2, text: { en: "What is a recurring dream or nightmare you have, if any?", ar: "ما هو حلم متكرر أو كابوس لديك، إن وجد؟" } },
+  { level: 2, text: { en: "Share a time you felt lonely, even when we were together. What could have helped?", ar: "شارك مرة شعرت فيها بالوحدة، حتى عندما كنا معًا. ما الذي كان يمكن أن يساعد؟" } },
+  { level: 2, text: { en: "What’s one apology you’ve been holding onto that you’d like to give or receive?", ar: "ما هو الاعتذار الذي تمسكت به وتود أن تقدمه أو تتلقاه؟" } },
+  { level: 2, text: { en: "How do you recharge your emotional batteries after a difficult day?", ar: "كيف تعيد شحن بطارياتك العاطفية بعد يوم صعب؟" } },
 
-  // Level 3: Professional & Life Goals
-  { level: 3, text: "What is a professional goal you're currently working towards?" },
-  { level: 3, text: "If money were no object, what would your dream job be?" },
-  { level: 3, text: "Where do you see yourself in the next five years, both personally and professionally?" },
-  { level: 3, text: "What does 'success' look like to you?" },
-  { level: 3, text: "What's a skill you want to master?" },
-  { level: 3, text: "How can I better support you in your career or personal projects?" },
-  { level: 3, text: "What is one of your biggest dreams for our future together?" },
-  { level: 3, text: "Is there a place in the world you're dreaming of visiting with me?" },
-  { level: 3, text: "What's a life lesson you've learned that has shaped who you are?" },
-  { level: 3, text: "How do you like to balance work, rest, and play?" },
+  // Level 3: Growth & Aspirations
+  { level: 3, text: { en: "What is a dream you have for yourself that you haven't shared with anyone?", ar: "ما هو الحلم الذي لديك لنفسك ولم تشاركه مع أي شخص؟" } },
+  { level: 3, text: { en: "How do you think you have grown as a person since we met?", ar: "كيف تعتقد أنك نضجت كشخص منذ أن التقينا؟" } },
+  { level: 3, text: { en: "What is a legacy you want to leave behind in your life and work?", ar: "ما هو الإرث الذي تريد أن تتركه وراءك في حياتك وعملك؟" } },
+  { level: 3, text: { en: "How can we better challenge each other to grow into the best versions of ourselves?", ar: "كيف يمكننا أن نتحدى بعضنا البعض بشكل أفضل لنصبح أفضل نسخ من أنفسنا؟" } },
+  { level: 3, text: { en: "What does a 'meaningful life' mean to you, and are you living it?", ar: "ماذا تعني 'الحياة ذات المعنى' بالنسبة لك، وهل تعيشها؟" } },
+  { level: 3, text: { en: "If we could embark on a project together (business, creative, charity), what would it be?", ar: "لو أمكننا الشروع في مشروع معًا (تجاري، إبداعي، خيري)، ماذا سيكون؟" } },
+  { level: 3, text: { en: "What is a skill you admire in me that you would like to develop in yourself?", ar: "ما هي المهارة التي تعجبك فيّ وتود تطويرها في نفسك؟" } },
+  { level: 3, text: { en: "What's a personal 'rule' you live by?", ar: "ما هي 'القاعدة' الشخصية التي تعيش بها؟" } },
+  { level: 3, text: { en: "Where do you see us in 10 years? Let's dream big and specific.", ar: "أين ترىنا بعد 10 سنوات؟ دعنا نحلم بشكل كبير ومحدد." } },
+  { level: 3, text: { en: "What's one thing you'd like to learn with me?", ar: "ما هو الشيء الوحيد الذي تود أن تتعلمه معي؟" } },
+  { level: 3, text: { en: "How has your definition of 'success' evolved over the years?", ar: "كيف تطور تعريفك لـ 'النجاح' على مر السنين؟" } },
+  { level: 3, text: { en: "What is one fear that holds you back from pursuing a goal?", ar: "ما هو الخوف الذي يمنعك من متابعة هدف ما؟" } },
 
-  // Level 4: Deep Relationship
-  { level: 4, text: "What does 'trust' in a relationship mean to you, and how do we build more of it?" },
-  { level: 4, text: "When we disagree, what's the most constructive way to resolve it for you?" },
-  { level: 4, text: "What is one area in our relationship you think we could improve?" },
-  { level: 4, text: "What's a boundary that is important for you in our relationship?" },
-  { level: 4, text: "How have you seen me grow since we've been together?" },
-  { level: 4, text: "What's a promise you want to make to our relationship for the future?" },
-  { level: 4, text: "In what ways do you feel we are a team?" },
-  { level: 4, text: "What is your biggest fear for our relationship?" },
-  { level: 4, text: "How can we ensure we continue to grow together and not apart?" },
-  { level: 4, text: "What does a 'lifelong partnership' look like to you?" }
+  // Level 4: Deep Connection & Future
+  { level: 4, text: { en: "What does 'unconditional love' mean to you, and do you feel we have it?", ar: "ماذا يعني لك 'الحب غير المشروط'، وهل تشعر أنه موجود بيننا؟" } },
+  { level: 4, text: { en: "How can we ensure our individual identities thrive within our partnership?", ar: "كيف يمكننا ضمان ازدهار هوياتنا الفردية ضمن شراكتنا؟" } },
+  { level: 4, text: { en: "What is a core value we must always share to make our relationship work?", ar: "ما هي القيمة الأساسية التي يجب أن نتشاركها دائمًا لإنجاح علاقتنا؟" } },
+  { level: 4, text: { en: "When you picture us old and gray, what do you see us doing?", ar: "عندما تتخيلنا كبارًا في السن، ماذا ترانا نفعل؟" } },
+  { level: 4, text: { en: "What is a difficult truth about our relationship that we need to acknowledge?", ar: "ما هي الحقيقة الصعبة حول علاقتنا التي نحتاج إلى الاعتراف بها؟" } },
+  { level: 4, text: { en: "What does commitment mean to you beyond monogamy?", ar: "ماذا يعني لك الالتزام بما يتجاوز العلاقة الأحادية؟" } },
+  { level: 4, text: { en: "How do we handle conflict? What can we improve?", ar: "كيف نتعامل مع الخلاف؟ ما الذي يمكننا تحسينه؟" } },
+  { level: 4, text: { en: "What is a promise you want to make to me for our future?", ar: "ما هو الوعد الذي تريد أن تقطعه لي من أجل مستقبلنا؟" } },
+  { level: 4, text: { en: "If our relationship was a story, what would be the title of the next chapter?", ar: "لو كانت علاقتنا قصة، ماذا سيكون عنوان الفصل التالي؟" } },
+  { level: 4, text: { en: "What is the most important lesson our relationship has taught you?", ar: "ما هو أهم درس علمته لك علاقتنا؟" } },
+  { level: 4, text: { en: "In what way do you want us to be 'that couple' others look up to?", ar: "بأي طريقة تريدنا أن نكون 'ذلك الثنائي' الذي يحتذي به الآخرون؟" } },
+  { level: 4, text: { en: "What does forgiveness look like in our relationship?", ar: "كيف يبدو التسامح في علاقتنا؟" } }
 ];

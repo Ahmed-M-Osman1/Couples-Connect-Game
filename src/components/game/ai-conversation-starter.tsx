@@ -5,12 +5,14 @@ import { getConversationStarter } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sparkles, Loader2 } from 'lucide-react';
+import { useI18n } from '@/context/i18n-context';
 
 type AIConversationStarterProps = {
   question: string;
 };
 
 export function AIConversationStarter({ question }: AIConversationStarterProps) {
+  const { t } = useI18n();
   const [isPending, startTransition] = useTransition();
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,8 +35,8 @@ export function AIConversationStarter({ question }: AIConversationStarterProps) 
       <CardHeader className="flex-row items-center gap-3 space-y-0">
         <Sparkles className="w-6 h-6 text-accent" />
         <div className="flex flex-col">
-            <CardTitle className="font-headline text-lg !text-accent">Keep the Conversation Going</CardTitle>
-            <CardDescription>Want a tip to dive deeper?</CardDescription>
+            <CardTitle className="font-headline text-lg !text-accent">{t('keepConversationGoing')}</CardTitle>
+            <CardDescription>{t('diveDeeper')}</CardDescription>
         </div>
       </CardHeader>
       <CardContent>
@@ -53,12 +55,12 @@ export function AIConversationStarter({ question }: AIConversationStarterProps) 
             {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Thinking...
+                {t('thinking')}
               </>
             ) : (
               <>
                 <Sparkles className="mr-2 h-4 w-4" />
-                Suggest a follow-up
+                {t('suggestFollowUp')}
               </>
             )}
           </Button>
